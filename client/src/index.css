@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.65rem;
+  --primary: oklch(0.86 0.15 194);
+  --primary-foreground: oklch(0.16 0.04 220);
+  --background: oklch(0.12 0.035 230);
+  --foreground: oklch(0.94 0.02 220);
+  --card: oklch(0.16 0.035 230);
+  --card-foreground: oklch(0.94 0.02 220);
+  --popover: oklch(0.16 0.035 230);
+  --popover-foreground: oklch(0.94 0.02 220);
+  --secondary: oklch(0.2 0.04 230);
+  --secondary-foreground: oklch(0.88 0.02 220);
+  --muted: oklch(0.21 0.035 230);
+  --muted-foreground: oklch(0.62 0.035 230);
+  --accent: oklch(0.22 0.05 220);
+  --accent-foreground: oklch(0.96 0.02 220);
+  --destructive: oklch(0.68 0.18 25);
+  --destructive-foreground: oklch(0.98 0.01 220);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.8 0.15 195);
+  --sidebar: oklch(0.13 0.04 230);
+  --sidebar-foreground: oklch(0.9 0.02 220);
+  --sidebar-primary: oklch(0.86 0.15 194);
+  --sidebar-primary-foreground: oklch(0.16 0.04 220);
+  --sidebar-accent: oklch(0.21 0.05 220);
+  --sidebar-accent-foreground: oklch(0.96 0.02 220);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.8 0.15 195);
+}
+
+* { box-sizing: border-box; }
+html { background: #050b15; }
+body { margin: 0; min-width: 320px; background: #050b15; color: #e6edf5; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+button, input, select { font: inherit; }
+button:active { transform: scale(.98); }
+
+@layer components {
+  .brand-shield { display: flex; align-items: center; justify-content: center; height: 34px; width: 34px; border: 1px solid rgba(103,232,249,.3); border-radius: 10px; background: rgba(34,211,238,.1); color: #67e8f9; box-shadow: 0 0 24px rgba(34,211,238,.1); }
+  .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: #34d399; box-shadow: 0 0 10px rgba(52,211,153,.8); }
+  .eyebrow { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+  .panel { border: 1px solid rgba(255,255,255,.09); border-radius: 12px; background: linear-gradient(145deg, rgba(15,31,51,.92), rgba(8,20,34,.92)); box-shadow: 0 16px 40px rgba(0,0,0,.12); padding: 20px; }
+  .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .panel-title { margin-top: 6px; color: #f8fafc; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .stat-card { min-height: 158px; border: 1px solid rgba(255,255,255,.08); border-radius: 11px; background: linear-gradient(145deg, rgba(15,31,51,.85), rgba(8,19,32,.85)); padding: 16px; transition: border-color .18s ease, transform .18s ease, background .18s ease; }
+  .stat-card:hover { transform: translateY(-2px); border-color: rgba(103,232,249,.25); background: linear-gradient(145deg, rgba(18,41,64,.9), rgba(9,23,39,.9)); }
+  .side-nav-item { display: flex; width: 100%; align-items: center; gap: 12px; border-radius: 8px; padding: 10px 12px; color: #718198; font-size: 12px; text-align: left; transition: color .16s ease, background .16s ease; }
+  .side-nav-item:hover { color: #e2e8f0; background: rgba(255,255,255,.04); }
+  .side-nav-item.active { color: #a5f3fc; background: rgba(34,211,238,.1); box-shadow: inset 2px 0 #67e8f9; }
+  .avatar { display: flex; align-items: center; justify-content: center; height: 32px; width: 32px; border-radius: 9px; border: 1px solid rgba(255,255,255,.1); background: rgba(34,211,238,.08); color: #67e8f9; }
+  .drop-zone { cursor: pointer; border: 1px dashed rgba(103,232,249,.25); border-radius: 10px; background: rgba(34,211,238,.035); padding: 34px 20px; text-align: center; transition: border-color .16s ease, background .16s ease; }
+  .drop-zone:hover { border-color: rgba(103,232,249,.65); background: rgba(34,211,238,.08); }
+  .severity-pill { display: inline-flex; border-radius: 999px; padding: 4px 8px; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+  .severity-critical { color: #fda4af; background: rgba(244,63,94,.13); }
+  .severity-high { color: #fdba74; background: rgba(249,115,22,.13); }
+  .severity-medium { color: #fde68a; background: rgba(234,179,8,.13); }
+  .severity-low { color: #86efac; background: rgba(34,197,94,.13); }
+  .severity-info { color: #93c5fd; background: rgba(59,130,246,.13); }
+  .login-grid { position: absolute; inset: 0; opacity: .5; background-image: linear-gradient(rgba(34,211,238,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,.04) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom, black, transparent 80%); }
+  .login-card { border: 1px solid rgba(255,255,255,.12); border-radius: 18px; background: linear-gradient(145deg, rgba(15,31,51,.9), rgba(8,19,32,.88)); padding: 32px; box-shadow: 0 30px 90px rgba(0,0,0,.35), 0 0 80px rgba(34,211,238,.06); }
+}
+
+@media (max-width: 640px) { .login-card { padding: 24px; } }
